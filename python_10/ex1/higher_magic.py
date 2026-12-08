@@ -67,9 +67,9 @@ def load_dummy_data() -> tuple[list[str], list[int]]:
 
 
 # Spell functions
-def aguamenti(target: str, power: int) -> str:
+def avada_kedavra(target: str, power: int) -> str:
     # dragon
-    return f"{target} is aguamentified / {power} damage"
+    return f"{target} is avada kedavred / {power} damage"
 
 
 def stupefy(target: str, power: int) -> str:
@@ -93,7 +93,7 @@ def main() -> None:
 
     print()
     print("=== Testing spell combiner... ===")
-    combined = spell_combiner(aguamenti, stupefy)
+    combined = spell_combiner(avada_kedavra, stupefy)
     water, stun = combined("Dragon", powers[0])
     print(f"Combined spell result: {water}, {stun}")
 
@@ -113,13 +113,13 @@ def main() -> None:
 
     print()
     print("=== Testing spell sequence... ===")
-    howler = spell_sequence([aguamenti, stupefy, expecto_patronum, riddikulus])
+    howler = spell_sequence([avada_kedavra, stupefy, expecto_patronum, riddikulus])
     for line in howler("Basilisk", powers[2]):
         print(line)
 
     print()
     print("=== Testing spells stacked together... ===")
-    lowkey_big_combo = power_amplifier(spell_combiner(stupefy, aguamenti), 2)
+    lowkey_big_combo = power_amplifier(spell_combiner(stupefy, avada_kedavra), 2)
     print(lowkey_big_combo("Dragon", powers[3]))
 
 
